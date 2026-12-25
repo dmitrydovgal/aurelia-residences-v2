@@ -70,7 +70,7 @@ export const MATS = {
   contact: { bake: { skip: 1 }, o: () => ({ color: [0, 0, 0], rough: 1, f0: 0, transparent: true, depthWrite: false, polygonOffset: 4, surface: 'vec2 q = max(abs(vUv) - vBake.xy * 4., 0.) / (vBake.z * 4.); alpha = vTint.a * pow(max(0., 1. - length(q)), 1.8);', lit: 'col = vec3(0.);' }) },
   /* light sources and optics */
   glow: { bake: { skip: 1 }, o: () => ({ color: [0.8, 0.76, 0.7], rough: 0.6, surface: 'emi += vec3(1.75, 1.10, .56) * uLight.w * (1. + 6. * vTint.a);' }) },
-  shade: { bake: { skip: 1 }, o: (t) => ({ map: t('linen'), color: [0.95, 0.92, 0.86], rough: 0.95, twoSided: true, thin: true, surface: 'emi += alb * vec3(3.4, 2.15, 1.10) * uLight.w * (.35 + 1.1 * exp(-pow((vUv.y - .45) * 2.4, 2.)));' }) },
+  shade: { bake: { skip: 1 }, o: (t) => ({ map: t('linen'), color: [0.95, 0.92, 0.86], rough: 0.95, twoSided: true, thin: true, surface: 'emi += alb * vec3(3.4, 2.15, 1.10) * uLight.w * (.35 + 1.1 * exp(-(vUv.y - .45) * (vUv.y - .45) * 5.76));' }) },
   mirror: { bake: { a: [0.6, 0.6, 0.6] }, o: () => ({ color: [0.86, 0.87, 0.86], rough: 0.03, metal: 1, mirror: true }) },
   frame: { bake: { a: [0.03, 0.028, 0.026] }, o: () => ({ color: [0.030, 0.0255, 0.0215], rough: 0.42, metal: 0.55, f0: 0.05, outside: true }) },
   /* classic residences, floors 5 to 10: pale ash, white plaster, small glazed tiles, blue-grey cloth */

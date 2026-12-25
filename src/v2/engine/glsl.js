@@ -44,12 +44,15 @@ vec3 applyHaze(vec3 col, vec3 wp){
   vec3 hd = normalize(vec3(v.x, max(v.y, 0.) * .5 + .035, v.z));
   return col * T + envAt(hd, 3.6) * (1. - T);
 }
-vec3 aurEncode(vec3 c){ c = max(c, 0.); return c / (1. + max(c.r, max(c.g, c.b))); }
+/* One NaN in a capture of the surroundings would spread through the prefiltered cubes and put out the light of the whole world. What is undefined in GLSL
+   (atan(0, 0), pow of a negative number …) differs from chip to chip, so nothing broken may leave a material. Tested on the bits: isnan() can be optimised away. */
+vec3 aurSafe(vec3 c){ return clamp(mix(c, vec3(0.), equal(floatBitsToUint(c) & uvec3(0x7f800000u), uvec3(0x7f800000u))), 0., 2000.); }
+vec3 aurEncode(vec3 c){ return c / (1. + max(c.r, max(c.g, c.b))); }
 vec4 finalize(vec3 col, vec3 wp, float a){
-  col = applyHaze(col, wp);
+  col = aurSafe(applyHaze(col, wp));
   return uRaw > .5 ? vec4(col, a) : vec4(aurEncode(col * uExposure), a);
 }
-vec4 finalizeNoHaze(vec3 col, float a){ return uRaw > .5 ? vec4(col, a) : vec4(aurEncode(col * uExposure), a); }
+vec4 finalizeNoHaze(vec3 col, float a){ col = aurSafe(col); return uRaw > .5 ? vec4(col, a) : vec4(aurEncode(col * uExposure), a); }
 `;
 
 /** static sun shadows: a sharp map around the tower, a wide one for the city, one for the opened apartment (engine/shadows.js) */
@@ -114,7 +117,7 @@ vec3 perturb(vec3 N, vec3 wp, vec2 uv, vec3 t){
   vec3 q0 = dFdx(wp), q1 = dFdy(wp); vec2 s0 = dFdx(uv), s1 = dFdy(uv);
   vec3 q1p = cross(q1, N), q0p = cross(N, q0);
   vec3 T = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y;
-  float det = max(dot(T, T), dot(B, B)); float k = det == 0. ? 0. : inversesqrt(det);
+  float det = max(dot(T, T), dot(B, B)); float k = det > 1e-24 ? inversesqrt(det) : 0.;
   return normalize(T * (t.x * k) + B * (t.y * k) + N * t.z);
 }
 `;

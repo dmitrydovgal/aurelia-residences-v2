@@ -90,7 +90,7 @@ export function buildRoofProps(engine, buildings) {
   for (const y of [1.6, 3.35]) t.box(-1.35, y, -1.28, 1.35, y + 0.14, -1.12).box(-1.35, y, 1.12, 1.35, y + 0.14, 1.28).box(-1.28, y, -1.35, -1.12, y + 0.14, 1.35).box(1.12, y, -1.35, 1.28, y + 0.14, 1.35);
   t.color(0.30, 0.205, 0.135).cylinder(1.72, 3.5, 7.1, 22, { r1: 1.66 }); t.color(0.085, 0.08, 0.075).lathe([{ r: 1.9, y: 7.05 }, { r: 0.05, y: 8.35 }], 22);
   t.color(0.07); for (let k = 0; k < 7; k++) t.lathe([{ r: 1.735, y: 3.7 + k * 0.52 }, { r: 1.735, y: 3.76 + k * 0.52 }], 22);
-  if (tanks.length) inst(t.build(), pbr({ name: 'tank', rough: 0.85, surface: '{ float s = atan(vN.z, vN.x) * 9.; alb *= .72 + .5 * hash11(floor(s) + 3.) * step(abs(N.y), .5) + .3 * step(.5, abs(N.y)); }' }), tanks, (m, q, i) => m.setMatrixAt(i, M.compose(T.set(q[0], q[1], q[2]), Q.setFromAxisAngle(new V3(0, 1, 0), q[4]), S.setScalar(q[3]))));
+  if (tanks.length) inst(t.build(), pbr({ name: 'tank', rough: 0.85, surface: '{ float s = abs(vN.x) + abs(vN.z) > .01 ? atan(vN.z, vN.x) * 9. : 0.; alb *= .72 + .5 * hash11(floor(s) + 3.) * step(abs(N.y), .5) + .3 * step(.5, abs(N.y)); }' }), tanks, (m, q, i) => m.setMatrixAt(i, M.compose(T.set(q[0], q[1], q[2]), Q.setFromAxisAngle(new V3(0, 1, 0), q[4]), S.setScalar(q[3]))));
   return group;
 }
 
