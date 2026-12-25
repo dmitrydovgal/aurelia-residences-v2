@@ -1,3 +1,4 @@
+import { PLANS } from './homes.js';
 import { Vector3 } from 'three';
 import { rng, lerp } from '../engine/geo.js';
 import { Kit, cushion, pillow, plate, roundRect } from './kit.js';
@@ -43,7 +44,7 @@ function living(k) {
     k.at(-5.35, 0, 6.40, () => tubChair(k), PI / 2 + 0.22); k.at(-5.35, 0, 4.55, () => tubChair(k), PI / 2 - 0.22);
     k.at(-1.92, 0, 3.62, () => floorLamp(k, { h: 1.55, power: 16 }));
     // low cabinet, picture and books along the back wall
-    k.at(-5.15, 0, 0.235, () => { sideboard(k, 2.2, 0.44, 0.58, { doors: 4 }); k.at(-0.78, 0.58, 0, () => tableLamp(k, { h: 0.50, r: 0.155, power: 12 })); k.at(0.12, 0.58, 0.02, () => bookStack(k, 3, 5, 0.28, 0.21)); k.at(0.76, 0.58, 0, () => { vase(k, 'drop', 0.085, 0.24, 'stoneware', [0.85, 0.80, 0.74]); branches(k, { y: 0.21, h: 0.55, n: 5, seed: 43, leaves: 14, spread: 0.3 }); }); });
+    k.at(-5.15, 0, 0.235, () => { sideboard(k, 2.2, 0.44, 0.58, { doors: 4 }); k.at(-0.78, 0.58, 0, () => tableLamp(k, { h: 0.50, r: 0.155, power: 12 })); k.at(0.12, 0.58, 0.02, () => bookStack(k, 3, 5, 0.28, 0.21)); k.at(0.76, 0.58, 0, () => { vase(k, 'drop', 0.085, 0.24, 'stoneware', [0.85, 0.80, 0.74]); branches(k, { y: 0.21, h: 0.55, n: 5, seed: 43, leaves: 14, spread: 0.3, back: 0.20 }); }); });
     k.at(-5.15, 1.58, 0.002, () => art(k, 6, 1.36, 0.96, { frame: 'oak' }));
     k.at(-8.05, 0, 0.19, () => shelves(k, 2.1, 2.05, 0.32, 5, 61));
     // desk with a view
@@ -80,7 +81,7 @@ function kitchen(k) {
     k.g('darkglass').box(1.40, 0.892, 0.08, 2.02, 0.898, 0.56, { bevel: 0.002, bseg: 1, seg: 0.12 });
     { const s = k.g('steel'), V = (x, y, z) => new Vector3(x, y, z), a = sa, b = sb, c = sc, d = sd, y0 = 0.68, y1 = 0.860; s.face(V(a, y0, d), V(b, y0, d), V(b, y0, c), V(a, y0, c), { seg: 0.1 }).face(V(a, y0, c), V(b, y0, c), V(b, y1, c), V(a, y1, c), { seg: 0.1 }).face(V(b, y0, d), V(a, y0, d), V(a, y1, d), V(b, y1, d), { seg: 0.1 }).face(V(a, y0, d), V(a, y0, c), V(a, y1, c), V(a, y1, d), { seg: 0.1 }).face(V(b, y0, c), V(b, y0, d), V(b, y1, d), V(b, y1, c), { seg: 0.1 }); k.at(3.14, 0.892, 0.07, () => tap(k, { h: 0.34, reach: 0.20 })); }
     k.at(0.90, 0.892, 0.10, () => { for (const [x, W, h, l] of [[0, 0.28, 0.38, -0.16], [0.12, 0.20, 0.28, -0.20]]) { const g = k.g('oak'); g.color(0.94 - x, 0.9 - x, 0.85 - x, x * 4).at(x, 0, 0.03 + x * 0.4, () => g.box(-W / 2, 0, -0.011, W / 2, h, 0.011, { bevel: 0.006, seg: 0.1 }), 0, l); } });
-    k.at(2.36, 0.892, 0.18, () => { vase(k, 'jar', 0.072, 0.14, 'stoneware', [0.85, 0.80, 0.74]); const g = k.g('oak'); for (let i = 0; i < 5; i++) { const a = i * 1.3; g.tube([[0.01 * Math.cos(a), 0.05, 0.01 * Math.sin(a)], [0.045 * Math.cos(a), 0.29, 0.045 * Math.sin(a)]], (t) => (t < 0.75 ? 0.005 : 0.005 + 0.012 * Math.sin((t - 0.75) * 4 * PI)), 8); } }); k.at(3.86, 0.892, 0.22, () => bush(k, { h: 0.34, seed: 63, r0: 0.075, ph: 0.12, leaves: 30, W: 0.035 })); k.at(4.14, 0.892, 0.20, () => vase(k, 'tall', 0.045, 0.24, 'ceramic', [0.62, 0.60, 0.55]));
+    k.at(2.36, 0.892, 0.18, () => { vase(k, 'jar', 0.072, 0.14, 'stoneware', [0.85, 0.80, 0.74]); const g = k.g('oak'); for (let i = 0; i < 5; i++) { const a = i * 1.3; g.tube([[0.01 * Math.cos(a), 0.05, 0.01 * Math.sin(a)], [0.045 * Math.cos(a), 0.29, 0.045 * Math.sin(a)]], (t) => (t < 0.75 ? 0.005 : 0.005 + 0.012 * Math.sin((t - 0.75) * 4 * PI)), 8); } }); k.at(3.86, 0.892, 0.22, () => bush(k, { h: 0.34, seed: 63, r0: 0.075, ph: 0.12, leaves: 30, W: 0.035, keep: [[0, -1, 0.17]] })); k.at(4.14, 0.892, 0.20, () => vase(k, 'tall', 0.045, 0.24, 'ceramic', [0.62, 0.60, 0.55]));
     k.block(1.88, 0.31, 5.0, 0.64);
     // breakfast bar: cupboards on one side, an ash top that reaches over the knees on the other
     k.at(1.85, 0, 2.72, () => {
@@ -102,7 +103,7 @@ function bedroom(k) {
     // wardrobe beside the door
     k.at(4.60, 0, 8.72, () => { const W = 2.4, D = 0.58, H = 2.42; k.g('gap').box(-W / 2 + 0.004, 0.02, 0, W / 2 - 0.004, H - 0.004, D - 0.02); for (const x of [-W / 2, W / 2 - 0.02]) k.g('lacquer').box(x, 0, 0, x + 0.02, H, D, { ...B, seg: 0.2 }); k.g('lacquer').box(-W / 2, H, 0, W / 2, H + 0.02, D, { ...B, seg: 0.2 }); for (let i = 0; i < 4; i++) { const a = -W / 2 + 0.02 + i * (W - 0.04) / 4, b = a + (W - 0.04) / 4; front(k, a, b, 0.05, H - 0.004, D - 0.02, 80 + i, { mat: 'lacquer' }); const x = i % 2 ? a + 0.035 : b - 0.035; k.g('walnut').color(1, 1, 1, 0.4).box(x - 0.009, 0.98, D, x + 0.009, 1.24, D + 0.022, { bevel: 0.004, bseg: 1 }); } k.block(0, D / 2, W, D); }, PI / 2);
     k.at(9.15, 0, 9.05, () => tubChair(k, 'mist'), -PI * 0.72); k.at(8.30, 0, 10.05, () => { roundTable(k, 0.25, 0.46); k.at(0.02, 0.46, 0, () => bookStack(k, 2, 1, 0.22, 0.16)); });
-    k.at(5.20, 0, 10.72, () => bush(k, { h: 1.05, seed: 37, r0: 0.21, ph: 0.36, leaves: 46, W: 0.088, mat: 'concrete', shape: 1 })); k.block(5.20, 10.72, 0.44, 0.44);
+    k.at(5.20, 0, 10.72, () => bush(k, { h: 1.05, seed: 37, r0: 0.21, ph: 0.36, leaves: 46, W: 0.088, mat: 'concrete', shape: 1, keep: [[-1, 0, 0.54]] })); k.block(5.20, 10.72, 0.44, 0.44);
   });
 }
 
@@ -120,7 +121,7 @@ function bathroom(k) {
     const g = k.g('brass'); g.box(5.62, 0, 0.0, 5.632, 2.12, 0.012).box(5.62, 2.108, 0, 5.632, 2.12, 1.45).box(5.62, 0, 1.438, 5.632, 2.12, 1.45).box(5.62, 0, 0, 5.632, 0.008, 1.45); k.g('gap').box(4.72, 0.0005, 0.30, 5.52, 0.002, 0.36);
     k.at(5.05, 0, 0.012, () => { const b = k.g('brass'); b.tube([[0, 0.98, 0.05], [0, 2.18, 0.05], [0, 2.22, 0.07], [0, 2.235, 0.11], [0, 2.235, 0.38]], 0.011, 12); b.at(0, 2.205, 0.38, () => b.cylinder(0.11, 0, 0.012, 40, { bevel: 0.002 }).cylinder(0.02, 0.012, 0.04, 16)); b.at(0, 1.08, 0.0, () => b.box(-0.14, -0.022, 0.03, 0.14, 0.022, 0.075, { bevel: 0.008 })); }); k.block(5.1, 0.72, 1.06, 1.46);
     k.at(4.602, 0, 2.55, () => { const b = k.g('brass'); b.tube([[-0.36, 1.45, 0.075], [0.36, 1.45, 0.075]], 0.009, 10); for (const x of [-0.34, 0.34]) b.tube([[x, 1.45, 0], [x, 1.45, 0.075]], 0.008, 8); k.at(-0.14, 1.458, 0.075, () => towel(k, 0.36, 0.52, { seed: 2 })); k.at(0.20, 1.458, 0.075, () => towel(k, 0.26, 0.40, { mat: 'mist', seed: 5 })); }, PI / 2);
-    k.at(9.42, 0, 0.55, () => bush(k, { h: 0.90, seed: 17, r0: 0.19, ph: 0.34, leaves: 40, mat: 'concrete', shape: 1, W: 0.095 })); k.block(9.42, 0.55, 0.42, 0.42);
+    k.at(9.42, 0, 0.55, () => bush(k, { h: 0.90, seed: 17, r0: 0.19, ph: 0.34, leaves: 40, mat: 'concrete', shape: 1, W: 0.095, keep: [[1, 0, 0.50], [0, -1, 0.48]] })); k.block(9.42, 0.55, 0.42, 0.42);
   });
 }
 
@@ -134,6 +135,6 @@ function terrace(k) {
 }
 
 export function buildClassic() {
-  const k = new Kit(1024); k.swap = (m, room) => (room === 'terrace' ? m : m === 'brass' && (room === 'kitchen' || room === 'bath') ? 'steel' : SWAP[m] || m);
+  const k = new Kit(1024); k.air = PLANS.river.glass; k.swap = (m, room) => (room === 'terrace' ? m : m === 'brass' && (room === 'kitchen' || room === 'bath') ? 'steel' : SWAP[m] || m);
   buildShell(k, { simple: true }); living(k); dining(k); kitchen(k); bedroom(k); bathroom(k); terrace(k); return k.finish();
 }

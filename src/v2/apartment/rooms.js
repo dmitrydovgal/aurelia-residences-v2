@@ -1,8 +1,9 @@
+import { PLANS } from './homes.js';
 import { Vector3 } from 'three';
 import { rng, lerp } from '../engine/geo.js';
 import { Kit, cushion, pillow, plate, planPath, roundRect } from './kit.js';
 import { buildShell, LOW, DIV, PART, BATH_Z, clear, soft, warm } from './shell.js';
-import { fig, bush, branches, book, bookStack, bookRow, vase, tableLamp, floorLamp, art, rug, INKS } from './things.js';
+import { fig, bush, beside, branches, book, bookStack, bookRow, vase, tableLamp, floorLamp, art, rug, INKS } from './things.js';
 import { sofa, slingChair, coffeeTable, drumTable, sideboard, diningTable, chair, tubChair, ringPendant, bed, headboard, nightstand, bench, bathtub, basin, towel, tap, outdoorSeat, outdoorTable } from './furniture.js';
 
 const PI = Math.PI, B = { bevel: 0.002, bseg: 1 };
@@ -26,7 +27,7 @@ function living(k) {
     k.at(-6.62, 0, 9.30, () => fig(k, { h: 1.92, seed: 4, r0: 0.235, ph: 0.42, stems: 3, leaves: 18, size: 0.36 })); k.block(-6.62, 9.30, 0.5, 0.5); k.at(-6.05, 0, 8.86, () => bush(k, { h: 0.78, seed: 9, r0: 0.18, ph: 0.31, leaves: 48, W: 0.085 })); k.block(-6.05, 8.86, 0.4, 0.4);
     k.at(-9.35, 0, 8.0, () => fig(k, { h: 1.35, seed: 12, r0: 0.19, ph: 0.34, stems: 2, leaves: 13, size: 0.30, shape: 1, mat: 'concrete' })); k.block(-9.35, 8.0, 0.42, 0.42);
     // console and picture on the back wall
-    k.at(-6.9, 0, 0.245, () => { sideboard(k, 3.0, 0.46, 0.66, { doors: 4 }); k.at(-1.18, 0.66, 0.0, () => tableLamp(k, { h: 0.58, power: 12 })); k.at(-0.55, 0.66, 0.02, () => bookStack(k, 3, 5, 0.30, 0.22)); k.at(0.98, 0.66, 0, () => { vase(k, 'tall', 0.105, 0.36, 'stoneware', [0.42, 0.38, 0.34]); branches(k, { y: 0.30, h: 0.82, n: 6, seed: 3 }); }); k.at(0.52, 0.66, 0.03, () => vase(k, 'bowl', 0.12, 0.07, 'brass')); });
+    k.at(-6.9, 0, 0.245, () => { sideboard(k, 3.0, 0.46, 0.66, { doors: 4 }); k.at(-1.18, 0.66, 0.0, () => tableLamp(k, { h: 0.58, power: 12 })); k.at(-0.55, 0.66, 0.02, () => bookStack(k, 3, 5, 0.30, 0.22)); k.at(0.98, 0.66, 0, () => { vase(k, 'tall', 0.105, 0.36, 'stoneware', [0.42, 0.38, 0.34]); branches(k, { y: 0.30, h: 0.82, n: 6, seed: 3, back: 0.20 }); }); k.at(0.52, 0.66, 0.03, () => vase(k, 'bowl', 0.12, 0.07, 'brass')); });
     k.at(-6.72, 1.62, 0.002, () => art(k, 0, 1.70, 1.15, { frame: 'oak' }));
     k.at(-3.62, 1.55, 0.002, () => art(k, 3, 0.62, 0.86));
     // niche in the wall
@@ -103,7 +104,7 @@ function bedroom(k) {
       k.at(-1.40, 0.554, 0.24, () => { bookStack(k, 2, 4, 0.19, 0.14); }); k.at(1.30, 0.554, 0.22, () => vase(k, 'drop', 0.048, 0.15, 'stoneware', [0.8, 0.75, 0.68])); k.at(1.47, 0.554, 0.30, () => vase(k, 'dish', 0.055, 0.02, 'brass'));
     });
     k.at(7.82, 0.001, 6.35, () => rug(k, 'ruglight', 3.5, 2.7)); k.at(7.82, 0.014, 7.20, () => bench(k));
-    k.at(4.60 + 0.235, 0, 8.62, () => { sideboard(k, 2.0, 0.44, 0.78, { top: 'stone', doors: 3 }); k.at(-0.72, 0.78, 0, () => tableLamp(k, { h: 0.50, r: 0.15, power: 13 })); k.at(0.10, 0.78, 0.02, () => bookStack(k, 3, 8, 0.26, 0.20)); k.at(0.68, 0.78, 0, () => { vase(k, 'jar', 0.10, 0.20, 'stoneware', [0.72, 0.66, 0.58]); branches(k, { y: 0.17, h: 0.55, n: 5, seed: 30, leaves: 14, spread: 0.30 }); }); }, PI / 2);
+    k.at(4.60 + 0.235, 0, 8.62, () => { sideboard(k, 2.0, 0.44, 0.78, { top: 'stone', doors: 3 }); k.at(-0.72, 0.78, 0, () => tableLamp(k, { h: 0.50, r: 0.15, power: 13 })); k.at(0.10, 0.78, 0.02, () => bookStack(k, 3, 8, 0.26, 0.20)); k.at(0.68, 0.78, 0, () => { vase(k, 'jar', 0.10, 0.20, 'stoneware', [0.72, 0.66, 0.58]); branches(k, { y: 0.17, h: 0.55, n: 5, seed: 30, leaves: 14, spread: 0.30, back: 0.20 }); }); }, PI / 2);
     k.at(4.602, 1.66, 8.62, () => art(k, 4, 1.42, 0.96, { frame: 'oak' }), PI / 2);
     k.at(6.35, 0, 9.62, () => tubChair(k), PI * 0.80); k.at(5.62, 0, 9.98, () => { const g = k.g('black'); g.cylinder(0.16, 0, 0.012, 32).cylinder(0.012, 0.012, 0.46, 12); plate(k.g('nero'), Array.from({ length: 40 }, (_, i) => [Math.cos(i / 40 * 6.2832) * 0.21, Math.sin(i / 40 * 6.2832) * 0.21]), 0.46, 0.476, { r: 0.004, seg: 0.07 }); k.at(0.02, 0.476, 0, () => bookStack(k, 1, 1, 0.22, 0.16)); k.block(0, 0, 0.36, 0.36); });
     k.at(9.05, 0, 9.55, () => fig(k, { h: 1.70, seed: 33, r0: 0.22, ph: 0.38, stems: 3, leaves: 15, size: 0.33, mat: 'concrete', shape: 1 })); k.block(9.05, 9.55, 0.46, 0.46);
@@ -132,7 +133,7 @@ function bathroom(k) {
     k.block(5.1, 0.72, 1.06, 1.46);
     /* towels on a brass rail, plant */
     k.at(4.602, 0, 2.55, () => { const b = k.g('brass'); for (const x of [-0.32, 0.32]) b.tube([[x, 0.55, 0.075], [x, 1.70, 0.075]], 0.010, 12); for (const y of [0.62, 0.88, 1.14, 1.40, 1.64]) b.tube([[-0.32, y, 0.075], [0.32, y, 0.075]], 0.008, 10); for (const [x, y] of [[-0.32, 0.70], [0.32, 0.70], [-0.32, 1.58], [0.32, 1.58]]) b.tube([[x, y, 0], [x, y, 0.075]], 0.007, 8); k.at(-0.02, 1.648, 0.075, () => towel(k, 0.46, 0.52, { seed: 2 })); k.at(0.04, 1.148, 0.075, () => towel(k, 0.42, 0.40, { mat: 'linen', seed: 5, tone: 0.9 })); }, PI / 2); k.block(4.7, 2.55, 0.2, 0.7);
-    k.at(9.42, 0, 0.55, () => bush(k, { h: 0.95, seed: 17, r0: 0.19, ph: 0.34, leaves: 40, mat: 'concrete', shape: 1, W: 0.095 })); k.block(9.42, 0.55, 0.42, 0.42);
+    k.at(9.42, 0, 0.55, () => bush(k, { h: 0.95, seed: 17, r0: 0.19, ph: 0.34, leaves: 40, mat: 'concrete', shape: 1, W: 0.095, keep: [[1, 0, 0.50], [0, -1, 0.48]] })); k.block(9.42, 0.55, 0.42, 0.42);
   });
 }
 
@@ -142,13 +143,13 @@ export function terrace(k) {
     k.at(-6.02, 0, 12.22, () => outdoorSeat(k), 0.34); k.at(-4.42, 0, 12.26, () => outdoorSeat(k), -0.30); k.at(-5.22, 0, 12.52, () => { outdoorTable(k, 0.50, 0.50, 0.38); k.at(0.06, 0.38, 0.02, () => vase(k, 'bowl', 0.11, 0.06, 'stoneware', [0.75, 0.70, 0.62])); });
     k.at(2.50, 0, 12.10, () => { outdoorSeat(k, 2.16); k.at(0.72, 0.44, 0.02, () => { const g = k.g('linendark'); g.at(0, 0, 0, () => pillow(g, 0.44, 0.44, 0.15, { seed: 61 }), 0.3, -0.5); }); }); k.at(2.50, 0, 13.02, () => { outdoorTable(k, 1.10, 0.52, 0.32); k.at(-0.22, 0.32, 0.02, () => bookStack(k, 2, 6, 0.26, 0.19)); k.at(0.24, 0.32, -0.03, () => { vase(k, 'jar', 0.075, 0.15, 'stoneware', [0.95, 0.9, 0.82]); }); });
     const P = (x, z, r, f) => { k.at(x, 0, z, () => { f(); k.contact(r * 2.3, r * 2.3, 0.7); k.block(0, 0, r * 2, r * 2); }); };
-    P(-0.95, 11.98, 0.27, () => fig(k, { h: 1.95, seed: 71, r0: 0.27, ph: 0.50, stems: 4, leaves: 17, size: 0.33, mat: 'concrete', shape: 1 })); P(-0.30, 12.04, 0.22, () => bush(k, { h: 0.95, seed: 72, r0: 0.22, ph: 0.36, leaves: 54, W: 0.080, mat: 'concrete', shape: 1 }));
+    P(-0.95, 11.98, 0.27, () => fig(k, { h: 1.95, seed: 71, r0: 0.27, ph: 0.50, stems: 4, leaves: 17, size: 0.33, mat: 'concrete', shape: 1 })); P(-0.30, 12.04, 0.22, () => bush(k, { h: 0.95, seed: 72, r0: 0.22, ph: 0.36, leaves: 54, W: 0.080, mat: 'concrete', shape: 1, ok: beside(-0.65, -0.06, 0.27, 0.50) }));
     P(4.65, 11.98, 0.26, () => bush(k, { h: 1.25, seed: 73, r0: 0.26, ph: 0.46, leaves: 60, W: 0.085, mat: 'stoneware', shape: 0 })); P(-7.55, 11.86, 0.25, () => fig(k, { h: 1.70, seed: 74, r0: 0.25, ph: 0.46, stems: 3, leaves: 16, size: 0.32, mat: 'stoneware', shape: 0 }));
   }));
 }
 
 /** the complete signature residence, without any GPU objects */
 export function buildSignature() {
-  const k = new Kit(1024); buildShell(k); living(k); dining(k); kitchen(k); bedroom(k); bathroom(k); terrace(k);
+  const k = new Kit(1024); k.air = PLANS.river.glass; buildShell(k); living(k); dining(k); kitchen(k); bedroom(k); bathroom(k); terrace(k);
   return k.finish();
 }

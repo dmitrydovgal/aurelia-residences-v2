@@ -15,7 +15,7 @@ export { POOL };
 /** level 21: terrace with a pool, the glass pavilion of the penthouse, and the stone ring that rises towards the sunset */
 export function buildCrown(engine, tower, podium) {
   const { tex } = engine, lime = tex.get('limestone'), group = new THREE.Group(); group.name = 'crown';
-  const B = Object.fromEntries(['stone', 'paver', 'soffit', 'frame', 'panel', 'glass', 'clear', 'rail', 'lamp', 'roof', 'plant', 'tile', 'metal', 'ring', 'under', 'coreFrame', 'coreGlass', 'beds'].map((k) => [k, new Geo()]));
+  const B = Object.fromEntries(['stone', 'paver', 'soffit', 'frame', 'panel', 'glass', 'clear', 'rail', 'lamp', 'roof', 'plant', 'tile', 'metal', 'ring', 'under', 'coreFrame', 'coreGlass', 'beds', 'soil'].map((k) => [k, new Geo()]));
   const L = outline({ arc: 16 }), Y = SKY_Y, V = outline({ ...PENT, arc: 12, step: 0.9 });
 
   /* terrace slab */
@@ -60,7 +60,7 @@ export function buildCrown(engine, tower, podium) {
 
   /* planters: long curved beds of stone beside the pavilion and in the back corners */
   const beds = [];
-  const bed = (pts, h = 0.62) => { B.stone.setBake(0.7, 0.2, 0.35).extrude(pts, Y, Y + h, { top: false }); const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cz = pts.reduce((a, q) => a + q[1], 0) / pts.length, inn = pts.map(([x, z]) => { const dx = cx - x, dz = cz - z, l = Math.hypot(dx, dz); return [x + dx / l * 0.13, z + dz / l * 0.13]; }); B.stone.poly(pts, Y + h, { holes: [inn] }); B.stone.extrude(inn, Y + h - 0.12, Y + h, { top: false, inward: true }); beds.push({ pts: inn, y: Y + h - 0.08 }); };
+  const bed = (pts, h = 0.62) => { B.stone.setBake(0.7, 0.2, 0.35).extrude(pts, Y, Y + h, { top: false }); const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cz = pts.reduce((a, q) => a + q[1], 0) / pts.length, inn = pts.map(([x, z]) => { const dx = cx - x, dz = cz - z, l = Math.hypot(dx, dz); return [x + dx / l * 0.13, z + dz / l * 0.13]; }); B.stone.poly(pts, Y + h, { holes: [inn] }); B.stone.extrude(inn, Y + h - 0.12, Y + h, { top: false, inward: true }); B.soil.setBake(0.75, 0.05, 0.2).poly(inn, Y + h - 0.08); beds.push({ pts: inn, y: Y + h - 0.08 }); };
   for (const q of BEDS) bed(q);
 
   /* sunbeds along the pool */
@@ -96,6 +96,7 @@ export function buildCrown(engine, tower, podium) {
     coreFrame: tower.mats.frameStatic, coreGlass: null, beds: tower.mats.frameStatic,
     stone: stone(lime, { joint: [2.4, 3.2], jointW: 0.014, rough: 0.60, name: 'crown-stone', pars: G, surface: edge }), paver: podium.mats.paver, soffit: podium.mats.soffit, frame: tower.mats.frameStatic, panel: tower.mats.panelStatic, rail: tower.mats.railStatic, lamp: podium.mats.lamp,
     glass: podiumGlass(engine, 21), clear: clearGlass({ name: 'crown-clear', joints: 1.7, top: 1.22 }),
+    soil: pbr({ name: 'soil', map: tex.get('soil'), rough: 0.9 }),
     roof: pbr({ name: 'roof', map: tex.get('roofing'), rough: 0.85 }), plant: pbr({ name: 'plant', color: [0.42, 0.42, 0.42], rough: 0.6, map: tex.get('brushed'), bump: 0.4 }),
     tile: pbr({ name: 'pool-tile', color: [0.085, 0.31, 0.335], rough: 0.25, uniforms: { uNoise: { value: engine.sky.noise } }, pars: `${LINES} uniform sampler2D uNoise;`, surface: '{ vec2 g = vUv, a = fwidth(g) + 1e-5; vec2 id = floor(g / .05); alb *= .75 + .5 * hash12(id); float j = max(lineCov(gridDist(g.x, .05), .004, a.x), lineCov(gridDist(g.y, .05), .004, a.y)); alb = mix(alb, vec3(.35), j * .45); vec2 cp = abs(vN.y) > .5 ? vWp.xz : vec2(vWp.x + vWp.z, vWp.y * 1.4); float ca = texture(uNoise, cp * .21 + uTime * .013).r + texture(uNoise, cp.yx * .27 - uTime * .011).g; ca = pow(1. - min(1., abs(ca - 1.) * 5.), 3.); float lp = exp(-abs(mod(vWp.x + 6.4, 2.85) - 1.42) * 1.1) * exp(-(12.7 - vWp.z) * .55); emi += vec3(.022, .125, .155) * uWarm.r * (.45 + 2.2 * lp + .9 * ca); alb *= 1. + .5 * ca; }' }),
     metal: pbr({ name: 'galvanised', color: [0.55, 0.55, 0.56], rough: 0.45, metal: 0.8 }), wood: null,
